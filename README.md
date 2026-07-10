@@ -1,2 +1,7 @@
-# xl_esign_erpnext
-E-sign your Sales Invoice through .pfx file
+## ERP PDF Signer
+
+Digital PDF signing for ERPNext invoices
+
+#### License
+
+MIT

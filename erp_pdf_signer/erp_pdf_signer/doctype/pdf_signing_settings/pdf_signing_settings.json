@@ -1,0 +1,264 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-05-23 20:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+  "field_order": [
+  "enabled",
+  "section_certificate",
+  "pfx_file",
+  "pfx_password",
+  "validate_now",
+  "column_break_cert",
+  "certificate_validation_status",
+  "certificate_validation_message",
+  "certificate_subject",
+  "certificate_valid_till",
+  "certificate_location",
+  "contact_email",
+  "section_print",
+  "default_print_format",
+  "letter_head",
+  "section_trust",
+  "enable_timestamp",
+  "timestamp_url",
+  "test_tsa",
+  "section_appearance",
+  "signer_name",
+  "signature_image",
+  "section_signature_box",
+  "signature_page",
+  "signing_reason",
+  "column_break_sig",
+  "signature_box_x1",
+  "signature_box_y1",
+  "signature_box_x2",
+  "signature_box_y2",
+  "section_help",
+  "signature_box_help"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "section_certificate",
+   "fieldtype": "Section Break",
+   "label": "Certificate"
+  },
+  {
+   "description": "Upload your .pfx / .p12 file (stored as a private file).",
+   "fieldname": "pfx_file",
+   "fieldtype": "Attach",
+   "label": "PFX Certificate File"
+  },
+  {
+   "description": "Leave blank if the PFX was exported without a password.",
+   "fieldname": "pfx_password",
+   "fieldtype": "Password",
+   "label": "PFX Password"
+  },
+  {
+   "description": "Manually verify the certificate and password. Also runs automatically when you save.",
+   "fieldname": "validate_now",
+   "fieldtype": "Button",
+   "label": "Validate"
+  },
+  {
+   "fieldname": "column_break_cert",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Not Validated",
+   "fieldname": "certificate_validation_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Validation Status",
+   "options": "Not Validated\nValid\nInvalid",
+   "read_only": 1
+  },
+  {
+   "fieldname": "certificate_validation_message",
+   "fieldtype": "Small Text",
+   "label": "Validation Message",
+   "read_only": 1
+  },
+  {
+   "fieldname": "certificate_subject",
+   "fieldtype": "Data",
+   "label": "Certificate Subject",
+   "read_only": 1
+  },
+  {
+   "fieldname": "certificate_valid_till",
+   "fieldtype": "Date",
+   "label": "Certificate Valid Till",
+   "read_only": 1
+  },
+  {
+   "default": "Gurugram, Haryana, India",
+   "fieldname": "certificate_location",
+   "fieldtype": "Data",
+   "label": "Signing Location"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "section_print",
+   "fieldtype": "Section Break",
+   "label": "Print"
+  },
+  {
+   "default": "OM Sales Invoice V.02",
+   "fieldname": "default_print_format",
+   "fieldtype": "Link",
+   "label": "Default Print Format",
+   "options": "Print Format"
+  },
+  {
+   "description": "Optional letter head name passed to print (leave blank to use print defaults).",
+   "fieldname": "letter_head",
+   "fieldtype": "Link",
+   "label": "Letter Head",
+   "options": "Letter Head"
+  },
+  {
+   "fieldname": "section_trust",
+   "fieldtype": "Section Break",
+   "label": "Trust & Timestamp"
+  },
+  {
+   "default": "1",
+   "description": "Embed an RFC 3161 timestamp token from a TSA. Required for the Adobe \"Signed and all signatures are valid\" indicator without the \"signing time from signer's computer\" warning. The TSA must be reachable from this server at sign time.",
+   "fieldname": "enable_timestamp",
+   "fieldtype": "Check",
+   "label": "Embed Trusted Timestamp (TSA)"
+  },
+  {
+   "default": "http://timestamp.digicert.com",
+   "depends_on": "eval:doc.enable_timestamp",
+   "description": "Public TSAs that work without an account: http://timestamp.digicert.com, http://timestamp.sectigo.com, http://freetsa.org/tsr, http://tsa.starfieldtech.com.",
+   "fieldname": "timestamp_url",
+   "fieldtype": "Data",
+   "label": "TSA URL"
+  },
+  {
+   "depends_on": "eval:doc.enable_timestamp",
+   "description": "Sends a real RFC 3161 TimeStampReq POST to the configured URL and reports reachability + latency. Browser-opening the URL is not a valid test (TSAs always return 404 to GET).",
+   "fieldname": "test_tsa",
+   "fieldtype": "Button",
+   "label": "Test TSA Connectivity"
+  },
+  {
+   "fieldname": "section_appearance",
+   "fieldtype": "Section Break",
+   "label": "Signature Appearance"
+  },
+  {
+   "description": "Display name shown on the signed PDF. Falls back to the certificate's CN if blank.",
+   "fieldname": "signer_name",
+   "fieldtype": "Data",
+   "label": "Signer Display Name"
+  },
+  {
+   "description": "Optional handwritten signature image (PNG with transparent background recommended). Rendered to the left of the text block.",
+   "fieldname": "signature_image",
+   "fieldtype": "Attach Image",
+   "label": "Signature Image"
+  },
+  {
+   "fieldname": "section_signature_box",
+   "fieldtype": "Section Break",
+   "label": "Visible Signature Box (PDF points)"
+  },
+  {
+   "default": "Last Page",
+   "fieldname": "signature_page",
+   "fieldtype": "Select",
+   "label": "Signature Page",
+   "options": "First Page\nLast Page"
+  },
+  {
+   "default": "Digitally signed invoice",
+   "fieldname": "signing_reason",
+   "fieldtype": "Data",
+   "label": "Signing Reason"
+  },
+  {
+   "fieldname": "column_break_sig",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "340",
+   "fieldname": "signature_box_x1",
+   "fieldtype": "Int",
+   "label": "Box X1"
+  },
+  {
+   "default": "45",
+   "fieldname": "signature_box_y1",
+   "fieldtype": "Int",
+   "label": "Box Y1"
+  },
+  {
+   "default": "555",
+   "fieldname": "signature_box_x2",
+   "fieldtype": "Int",
+   "label": "Box X2"
+  },
+  {
+   "default": "130",
+   "fieldname": "signature_box_y2",
+   "fieldtype": "Int",
+   "label": "Box Y2"
+  },
+  {
+   "fieldname": "section_help",
+   "fieldtype": "Section Break",
+   "label": "Help"
+  },
+  {
+   "fieldname": "signature_box_help",
+   "fieldtype": "HTML",
+   "label": "Signature Box Help",
+   "options": "<p>Coordinates are PDF points from the bottom-left corner (A4 = 595 x 842). Adjust if the visible signature box does not align with your print format signatory area.</p>"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-05-23 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERP PDF Signer",
+ "name": "PDF Signing Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Accounts Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

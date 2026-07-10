@@ -1,0 +1,24 @@
+[project]
+name = "erp_pdf_signer"
+authors = [
+    { name = "XLURSELF", email = "info@xlurself.com"}
+]
+description = "Digital PDF signing for ERPNext invoices"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    # "frappe~=15.0.0" # Installed and managed by bench.
+    "endesive>=2.19.0",
+    # endesive vendors PyPDF2_annotate which imports `attr` but doesn't
+    # declare attrs as a dependency. Pin it here so fresh benches install it.
+    "attrs>=22.0.0",
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+# These dependencies are only installed when developer mode is enabled
+[tool.bench.dev-dependencies]
+# package_name = "~=1.1.0"
