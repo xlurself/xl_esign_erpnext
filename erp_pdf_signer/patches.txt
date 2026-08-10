@@ -1,0 +1,1 @@
+erp_pdf_signer.patches.v0_0_2.ensure_signature_fields_no_copy

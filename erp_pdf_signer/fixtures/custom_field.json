@@ -8,7 +8,8 @@
   "insert_after": "terms",
   "label": "Digital Signature",
   "module": "ERP PDF Signer",
-  "name": "Sales Invoice-custom_digital_signature_section"
+  "name": "Sales Invoice-custom_digital_signature_section",
+  "no_copy": 1
  },
  {
   "doctype": "Custom Field",
